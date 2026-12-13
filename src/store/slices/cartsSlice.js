@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 import api from '../../api';
-import { setError, setStatus } from '../../services';
+import { setError, setStatus } from '../../services/reducer-service';
 
 const CARTS_SLICE_NAME = 'carts';
 
