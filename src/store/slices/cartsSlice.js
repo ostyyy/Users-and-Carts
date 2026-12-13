@@ -27,8 +27,8 @@ export const getCarts = createAsyncThunk(
     },
 );
 
-export const getUserCarts = createAsyncThunk(
-    `${CARTS_SLICE_NAME}/getUserCarts`,
+export const getCartByUser = createAsyncThunk(
+    `${CARTS_SLICE_NAME}/getCartByUser`,
     async function (userId, { rejectWithValue }) {
         try {
             const { status, data } = await api.get(
@@ -64,7 +64,6 @@ export const getCartById = createAsyncThunk(
 const cartsSlice = createSlice({
     name: CARTS_SLICE_NAME,
     initialState,
-    reducers: {},
     extraReducers: (builder) => {
         // ---> getCarts
         builder.addCase(getCarts.fulfilled, (state, { payload }) => {
@@ -75,14 +74,14 @@ const cartsSlice = createSlice({
         builder.addCase(getCarts.rejected, setError);
         builder.addCase(getCarts.pending, setStatus);
 
-        // ---> getUserCarts
-        builder.addCase(getUserCarts.fulfilled, (state, { payload }) => {
+        // ---> getCartByUser
+        builder.addCase(getCartByUser.fulfilled, (state, { payload }) => {
             state.carts = payload;
             state.status = 'fulfilled';
             state.error = null;
         });
-        builder.addCase(getUserCarts.rejected, setError);
-        builder.addCase(getUserCarts.pending, setStatus);
+        builder.addCase(getCartByUser.rejected, setError);
+        builder.addCase(getCartByUser.pending, setStatus);
 
         // ---> getCartById
         builder.addCase(getCartById.fulfilled, (state, { payload }) => {
