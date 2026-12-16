@@ -2,9 +2,20 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
-import { getUsers } from '../../store/slices/usersSlice';
+import {
+    Box,
+    List,
+    ListItem,
+    ListItemButton,
+    Typography,
+    Button,
+} from '@mui/material';
 
-import { List, ListItem, ListItemButton, ListItemText } from '@mui/material';
+import {
+    getUsers,
+    deleteUser,
+    updateUser,
+} from '../../store/slices/usersSlice';
 
 function UsersList() {
     const dispatch = useDispatch();
@@ -15,19 +26,73 @@ function UsersList() {
     }, [dispatch]);
 
     return (
-        <>
-            <List>
+        <Box sx={{ maxWidth: 1000, mx: 'auto', py: 4 }}>
+            <List
+                sx={{
+                    p: 0,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 1.5,
+                }}
+            >
                 {users.map(({ id, firstName, lastName }) => (
-                    <ListItem key={id} disablePadding>
-                        <ListItemButton component={Link} to={`/users/${id}`}>
-                            <ListItemText
-                                primary={`${lastName} ${firstName}`}
-                            />
+                    <ListItem
+                        key={id}
+                        disablePadding
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: '1fr 100px 100px',
+                            gap: 1.5,
+                            maxWidth: 800,
+                            width: '100%',
+                        }}
+                    >
+                        <ListItemButton
+                            component={Link}
+                            to={`/users/${id}`}
+                            sx={{
+                                justifyContent: 'center',
+                                bgcolor: 'primary.light',
+                                borderRadius: '6px',
+                                px: 2,
+                                py: 1,
+                                minWidth: 0,
+                            }}
+                        >
+                            <Typography
+                                variant="body1"
+                                sx={{
+                                    color: 'primary.main',
+                                    textAlign: 'center',
+                                }}
+                            >
+                                {firstName} {lastName}
+                            </Typography>
                         </ListItemButton>
+
+                        <Button
+                            variant="outlined"
+                            color="primary"
+                            sx={{ borderRadius: '6px', fontSize: '18px' }}
+                        >
+                            Edit
+                        </Button>
+
+                        <Button
+                            variant="outlined"
+                            color="error"
+                            sx={{
+                                borderRadius: '6px',
+                                fontSize: '18px',
+                            }}
+                        >
+                            Delete
+                        </Button>
                     </ListItem>
                 ))}
             </List>
-        </>
+        </Box>
     );
 }
 

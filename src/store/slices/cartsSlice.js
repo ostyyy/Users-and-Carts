@@ -76,7 +76,7 @@ const cartsSlice = createSlice({
 
         // ---> getCartByUser
         builder.addCase(getCartByUser.fulfilled, (state, { payload }) => {
-            state.carts = payload;
+            state.selectedCart = payload?.[0] ?? null;
             state.status = 'fulfilled';
             state.error = null;
         });

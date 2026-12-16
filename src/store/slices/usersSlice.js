@@ -44,18 +44,52 @@ export const getUserById = createAsyncThunk(
     },
 );
 
+export const deleteUser = createAsyncThunk(
+    `${USERS_SLICE_NAME}/deleteUser`,
+    async function (userId, { rejectWithValue }) {
+        try {
+            const { status, data } = await api.delete(
+                `/${USERS_SLICE_NAME}/${userId}`,
+            );
+            if (status >= 400) {
+                throw new Error(`Oh-oh! Error status is ${status}`);
+            }
+            return userId;
+        } catch (error) {
+            return rejectWithValue(error.message);
+        }
+    },
+);
+
+export const updateUser = createAsyncThunk(
+    `${USERS_SLICE_NAME}/updateUser`,
+    async function (user, { rejectWithValue }) {
+        try {
+            const { status, data } = await api.put(
+                `/${USERS_SLICE_NAME}/${user.id}`,
+                user,
+            );
+            if (status >= 400) {
+                throw new Error(`Oh-oh! Error status is ${status}`);
+            }
+            return data;
+        } catch (error) {
+            return rejectWithValue(error.message);
+        }
+    },
+);
 const usersSlice = createSlice({
     name: USERS_SLICE_NAME,
     initialState,
     reducers: {
-        deleteUser: (state, { payload }) => {
-            state.users = state.users.filter((user) => user.id !== payload);
-        },
-        updateUser: (state, { payload }) => {
-            state.users = state.users.map((user) =>
-                user.id === payload.id ? payload : user,
-            );
-        },
+        // deleteUser: (state, { payload }) => {
+        //     state.users = state.users.filter((user) => user.id !== payload);
+        // },
+        // updateUser: (state, { payload }) => {
+        //     state.users = state.users.map((user) =>
+        //         user.id === payload.id ? payload : user,
+        //     );
+        // },
     },
 
     extraReducers: (builder) => {
@@ -76,7 +110,26 @@ const usersSlice = createSlice({
         });
         builder.addCase(getUserById.rejected, setError);
         builder.addCase(getUserById.pending, setStatus);
+
+        // --> updateUser
+        builder.addCase(updateUser.fulfilled, (state, { payload }) => {
+            state.users = state.users.map((user) =>
+                user.id === payload.id ? payload : user,
+            );
+            state.status = 'fulfilled';
+            state.error = null;
+        });
+        builder.addCase(updateUser.rejected, setError);
+        builder.addCase(updateUser.pending, setStatus);
+
+        // --> deleteUser
+        builder.addCase(deleteUser.fulfilled, (state, { payload }) => {
+            state.users = state.users.filter((user) => user.id !== payload);
+            state.status = 'fulfilled';
+            state.error = null;
+        });
+        builder.addCase(deleteUser.rejected, setError);
+        builder.addCase(deleteUser.pending, setStatus);
     },
 });
-export const { deleteUser, updateUser } = usersSlice.actions;
 export default usersSlice.reducer;
