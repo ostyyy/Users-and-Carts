@@ -87,16 +87,6 @@ export const updateUser = createAsyncThunk(
 const usersSlice = createSlice({
     name: USERS_SLICE_NAME,
     initialState,
-    reducers: {
-        // deleteUser: (state, { payload }) => {
-        //     state.users = state.users.filter((user) => user.id !== payload);
-        // },
-        // updateUser: (state, { payload }) => {
-        //     state.users = state.users.map((user) =>
-        //         user.id === payload.id ? payload : user,
-        //     );
-        // },
-    },
 
     extraReducers: (builder) => {
         // ---> getUsers

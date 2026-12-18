@@ -22,7 +22,7 @@ function UsersList() {
         if (!users.length) {
             dispatch(getUsers());
         }
-    }, [dispatch, , users.length]);
+    }, [dispatch, users.length]);
 
     return (
         <Box sx={{ maxWidth: 1000, mx: 'auto', py: 4 }}>
