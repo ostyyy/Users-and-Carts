@@ -11,19 +11,18 @@ import {
     Button,
 } from '@mui/material';
 
-import {
-    getUsers,
-    deleteUser,
-    updateUser,
-} from '../../store/slices/usersSlice';
+import { getUsers, deleteUser } from '../../store/slices/usersSlice';
 
 function UsersList() {
     const dispatch = useDispatch();
     const users = useSelector((state) => state.usersList.users);
 
+    // loading when list is empty
     useEffect(() => {
-        dispatch(getUsers());
-    }, [dispatch]);
+        if (!users.length) {
+            dispatch(getUsers());
+        }
+    }, [dispatch, , users.length]);
 
     return (
         <Box sx={{ maxWidth: 1000, mx: 'auto', py: 4 }}>
@@ -72,6 +71,8 @@ function UsersList() {
                         </ListItemButton>
 
                         <Button
+                            component={Link}
+                            to={`/users/${id}/edit`}
                             variant="outlined"
                             color="primary"
                             sx={{ borderRadius: '6px', fontSize: '18px' }}
@@ -86,6 +87,7 @@ function UsersList() {
                                 borderRadius: '6px',
                                 fontSize: '18px',
                             }}
+                            onClick={() => dispatch(deleteUser(id))}
                         >
                             Delete
                         </Button>

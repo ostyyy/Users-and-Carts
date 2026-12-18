@@ -12,6 +12,12 @@ const initialState = {
     error: null,
 };
 
+const mergeUserData = (user, payload) => ({
+    ...user,
+    ...payload,
+    address: { ...user.address, ...payload.address },
+});
+
 export const getUsers = createAsyncThunk(
     `${USERS_SLICE_NAME}/getUsers`,
     async function (_, { rejectWithValue }) {
@@ -114,11 +120,15 @@ const usersSlice = createSlice({
         // --> updateUser
         builder.addCase(updateUser.fulfilled, (state, { payload }) => {
             state.users = state.users.map((user) =>
-                user.id === payload.id ? payload : user,
+                user.id === payload.id ? mergeUserData(user, payload) : user,
             );
+            if (state.selectedUser?.id === payload.id) {
+                state.selectedUser = mergeUserData(state.selectedUser, payload);
+            }
             state.status = 'fulfilled';
             state.error = null;
         });
+
         builder.addCase(updateUser.rejected, setError);
         builder.addCase(updateUser.pending, setStatus);
 

@@ -10,6 +10,7 @@ import Footer from './components/Footer/Footer';
 import NotFound from './components/NotFound/NotFound';
 
 import Box from '@mui/material/Box';
+import UserForm from './components/users/UserForm';
 
 function App() {
     return (
@@ -54,6 +55,10 @@ function App() {
                         <Route
                             path="/users/:userId"
                             element={<CartProducts />}
+                        />
+                        <Route
+                            path="/users/:userId/edit"
+                            element={<UserForm />}
                         />
                         <Route path="*" element={<NotFound />} />
                     </Routes>

@@ -7,7 +7,7 @@ export const theme = createTheme({
             light: '#e8f4fd',
             main: '#1d56cf',
             dark: '#0024c2',
-            contrastText: '#132a42',
+            contrastText: '#002d5e',
         },
         secondary: {
             light: '#eef7fc',
@@ -60,11 +60,23 @@ export const theme = createTheme({
         },
     },
 
-    custom: {
-        newBtn: {
-            bg: '#f2d9ff',
-            text: '#8a4fcf',
-            border: '#d8a7f0',
+    components: {
+        MuiOutlinedInput: {
+            styleOverrides: {
+                root: {
+                    '&:hover .MuiOutlinedInput-notchedOutline': {
+                        borderColor: '#d7e5ff',
+                    },
+                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                        borderColor: '#70a1c9',
+                        borderWidth: '2px',
+                    },
+                    '& .MuiInputBase-input': { fontSize: '20px' },
+                    backgroundColor: '#e7f3ffe1',
+                },
+                notchedOutline: { borderColor: '#61b8f1', borderWidth: '2px' },
+                input: { color: '#094ea8' },
+            },
         },
     },
 });
